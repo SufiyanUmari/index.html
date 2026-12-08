@@ -78,9 +78,9 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -94,10 +94,21 @@
       transform: scale(0.96);
     }
 
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
     }
 
     .btn-bypass.active {
@@ -110,7 +121,7 @@
     .waveform-box {
       position: relative;
       width: 100%;
-      height: 58px;
+      height: 56px;
       background: #090a0d;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -328,53 +339,87 @@
       box-shadow: 0 0 6px rgba(0,0,0,0.5);
     }
 
-    /* 7-Band EQ Grid */
+    /* 7-BAND EQ WITH +/- BUTTONS */
     .eq-presets {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       margin-bottom: 10px;
+    }
+
+    .eq-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      background: #12141a;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 6px;
     }
 
     .eq-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(46px, 1fr));
+      gap: 4px;
+      min-width: 335px;
       text-align: center;
-      background: #12141a;
-      padding: 12px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
     }
 
     .eq-band {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 6px 2px;
+      border-radius: 8px;
     }
 
     .eq-db {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
+      font-weight: 700;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
+      min-height: 14px;
+    }
+
+    .eq-step-btn {
+      width: 30px;
+      height: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .eq-step-btn:active {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .eq-slider-wrap {
-      height: 115px;
+      height: 105px;
+      width: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     input[type="range"].vertical-eq {
-      width: 105px;
+      width: 96px;
       transform: rotate(-90deg);
     }
 
     .eq-freq {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
@@ -410,28 +455,51 @@
       background: #12141a;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 11px;
       margin-bottom: 12px;
+    }
+
+    .preview-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .preview-box audio {
       width: 100%;
-      height: 36px;
-      margin-top: 8px;
+      height: 38px;
+      margin-top: 10px;
+      border-radius: 8px;
     }
 
-    .render-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    /* Rendering Progress Bar */
+    .render-progress-wrap {
       margin-top: 10px;
+      display: none;
+    }
+
+    .render-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #12141a;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .render-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.2s ease;
     }
 
     .progress-status {
       font-size: 0.78rem;
       color: var(--gold);
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
       min-height: 18px;
     }
 
@@ -519,7 +587,7 @@
   <div class="workspace" id="workspace">
     <div class="empty-state" id="emptyState">
       <h3>آڈیو فائل منتخب کریں</h3>
-      <p>MP3, WAV, M4A یا کوئی بھی آڈیو فائل اپ لوڈ کریں، نیچے دیے گئے ٹوگل بٹنز سے EQ، 3D Reverb اور Ping-Pong Echo سیٹ کریں۔</p>
+      <p>MP3, WAV, M4A یا کوئی بھی آڈیو فائل اپ لوڈ کریں، نیچے دیے گئے ٹوگل بٹنز سے 7-Band EQ، 3D Reverb اور Ping-Pong Echo سیٹ کریں۔</p>
       <button class="btn btn-primary" onclick="document.getElementById('audioFileInput').click()">📂 Select Audio File</button>
     </div>
 
@@ -540,7 +608,9 @@
         <button class="btn" onclick="applyEqPreset('crisp')">Studio Crisp</button>
       </div>
 
-      <div class="eq-grid" id="eqGrid"></div>
+      <div class="eq-scroll-container">
+        <div class="eq-grid" id="eqGrid"></div>
+      </div>
 
       <div class="control-group" style="margin-top: 12px; margin-bottom: 0;">
         <div class="control-label">
@@ -642,24 +712,30 @@
       </div>
     </div>
 
-    <!-- 4. FAST RENDER & SMALL PREVIEW PANEL -->
+    <!-- 4. FAST RENDER & PREVIEW PANEL -->
     <div class="panel-card" id="panel-export">
       <div class="panel-header">
-        <span class="panel-title">⚡ Fast Render & Preview</span>
+        <span class="panel-title">⚡ Fast Render & Audio Preview</span>
       </div>
 
-      <!-- Small Rendered Preview -->
+      <!-- Rendered Preview Box (8s Sample OR Full Audio) -->
       <div class="preview-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.82rem; font-weight:600;">🎧 Small Rendered Preview (8s)</span>
-          <button class="btn btn-primary" id="previewRenderBtn">Render 8s Sample</button>
+          <span style="font-size:0.84rem; font-weight:700; color:#fff;">🎧 Rendered Audio Preview</span>
+          <span id="previewBadge" style="font-size:0.72rem; color:var(--gold);">Ready</span>
         </div>
-        <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">موجودہ پوزیشن سے 8 سیکنڈ کا فائنل رینڈر سنیں۔</p>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">ڈاؤن لوڈ کرنے سے پہلے 8 سیکنڈ کا سیمپل یا پوری رینڈر شدہ آڈیو یہاں سنیں:</p>
+
+        <div class="preview-btn-row">
+          <button class="btn" id="preview8sBtn">⚡ 8s Sample Preview</button>
+          <button class="btn btn-green" id="previewFullBtn">🎧 Full Audio Preview</button>
+        </div>
+
         <audio id="previewAudioPlayer" controls style="display:none;"></audio>
       </div>
 
       <!-- Full Fast Export -->
-      <div class="control-label"><span>Full Audio Export Format</span></div>
+      <div class="control-label"><span>Download Export Format</span></div>
       <div class="seg-group">
         <button class="seg-btn active" id="fmtMp3High" onclick="setExportFormat('mp3_320')">MP3 (320kbps HQ)</button>
         <button class="seg-btn" id="fmtMp3Std" onclick="setExportFormat('mp3_128')">MP3 (128kbps)</button>
@@ -670,6 +746,12 @@
         🚀 Fast Render & Download Full Audio
       </button>
 
+      <!-- Live Rendering Progress -->
+      <div class="render-progress-wrap" id="renderProgressWrap">
+        <div class="render-progress-bar">
+          <div class="render-progress-fill" id="renderProgressFill"></div>
+        </div>
+      </div>
       <div class="progress-status" id="renderStatus"></div>
     </div>
   </div>
@@ -717,30 +799,43 @@
   let sourceNode = null;
   let liveGraph = null;
 
-  // --- INITIALIZE EQ UI ---
+  // --- INITIALIZE 7-BAND EQ WITH +/- BUTTONS ---
   const eqGrid = document.getElementById('eqGrid');
   EQ_FREQS.forEach((freq, idx) => {
     const band = document.createElement('div');
     band.className = 'eq-band';
     band.innerHTML = `
       <span class="eq-db" id="eqDb-${idx}">0dB</span>
+      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, 0.5)" title="Increase ${EQ_LABELS[idx]}">+</button>
       <div class="eq-slider-wrap">
-        <input type="range" class="vertical-eq" min="-12" max="12" step="0.5" value="0" data-idx="${idx}" />
+        <input type="range" class="vertical-eq" id="eqSlider-${idx}" min="-12" max="12" step="0.5" value="0" data-idx="${idx}" />
       </div>
+      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, -0.5)" title="Decrease ${EQ_LABELS[idx]}">−</button>
       <span class="eq-freq">${EQ_LABELS[idx]}</span>
     `;
     eqGrid.appendChild(band);
   });
 
+  function updateEqBandValue(idx, rawVal) {
+    const clamped = Math.max(-12, Math.min(12, Math.round(rawVal * 2) / 2));
+    eqGains[idx] = clamped;
+    const slider = document.getElementById(`eqSlider-${idx}`);
+    if (slider) slider.value = clamped;
+    document.getElementById(`eqDb-${idx}`).textContent = (clamped > 0 ? `+${clamped}` : clamped) + 'dB';
+    if (liveGraph && liveGraph.eqNodes[idx]) {
+      liveGraph.eqNodes[idx].gain.value = document.getElementById('eqToggle').checked && !isBypassed ? clamped : 0;
+    }
+  }
+
+  function stepEqBand(idx, delta) {
+    updateEqBandValue(idx, eqGains[idx] + delta);
+  }
+
   document.querySelectorAll('.vertical-eq').forEach(slider => {
     slider.addEventListener('input', (e) => {
       const idx = parseInt(e.target.dataset.idx);
       const val = parseFloat(e.target.value);
-      eqGains[idx] = val;
-      document.getElementById(`eqDb-${idx}`).textContent = (val > 0 ? `+${val}` : val) + 'dB';
-      if (liveGraph && liveGraph.eqNodes[idx]) {
-        liveGraph.eqNodes[idx].gain.value = document.getElementById('eqToggle').checked && !isBypassed ? val : 0;
-      }
+      updateEqBandValue(idx, val);
     });
   });
 
@@ -752,10 +847,7 @@
       crisp: [-2, 0, -1.5, 1, 3.5, 5, 4]
     };
     const vals = presets[type] || presets.flat;
-    document.querySelectorAll('.vertical-eq').forEach((sl, i) => {
-      sl.value = vals[i];
-      sl.dispatchEvent(new Event('input'));
-    });
+    vals.forEach((v, idx) => updateEqBandValue(idx, v));
   }
 
   // --- BOTTOM TOGGLE PANEL LOGIC ---
@@ -764,12 +856,10 @@
     const targetBtn = document.getElementById(`dock-${panelName}`);
 
     if (activePanel === panelName) {
-      // Close if already open
       targetCard.classList.remove('open');
       targetBtn.classList.remove('active');
       activePanel = null;
     } else {
-      // Switch to new panel
       document.querySelectorAll('.panel-card').forEach(c => c.classList.remove('open'));
       document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
       targetCard.classList.add('open');
@@ -778,7 +868,6 @@
     }
   }
 
-  // Update green active dots on bottom dock
   function updateDockIndicators() {
     document.getElementById('dock-eq').classList.toggle('effect-on', document.getElementById('eqToggle').checked);
     document.getElementById('dock-reverb').classList.toggle('effect-on', document.getElementById('revToggle').checked);
@@ -812,7 +901,6 @@
     updatePlayheadUI();
     drawWaveform(audioBuffer);
 
-    // Open EQ panel automatically on first load
     if (!activePanel) togglePanel('eq');
   });
 
@@ -844,7 +932,6 @@
     }
   }
 
-  // Seek on Waveform click
   document.getElementById('waveformBox').addEventListener('click', (e) => {
     if (!audioBuffer) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -865,14 +952,13 @@
       const channelData = impulse.getChannelData(ch);
       for (let i = 0; i < length; i++) {
         const n = i / length;
-        // Smooth stereo decorrelated noise decay
         channelData[i] = (Math.random() * 2 - 1) * Math.pow(1 - n, decayRate);
       }
     }
     return impulse;
   }
 
-  // --- AUDIO PROCESSING GRAPH (USED FOR BOTH LIVE & OFFLINE RENDER) ---
+  // --- AUDIO PROCESSING GRAPH ---
   function buildAudioGraph(ctx, inputNode, destinationNode) {
     // 1. 7-Band EQ
     const eqActive = document.getElementById('eqToggle').checked && !isBypassed;
@@ -909,7 +995,6 @@
     const merger = ctx.createChannelMerger(2);
     compressor.connect(splitter);
 
-    // Mid = (L+R)*0.5, Side = (L-R)*0.5 * width
     const midGain = ctx.createGain();
     midGain.gain.value = 0.5;
     const sideGain = ctx.createGain();
@@ -928,13 +1013,11 @@
     invSide.gain.value = -1;
     sideGain.connect(invSide);
 
-    // L = Mid + Side, R = Mid - Side
     midGain.connect(merger, 0, 0);
     sideGain.connect(merger, 0, 0);
     midGain.connect(merger, 0, 1);
     invSide.connect(merger, 0, 1);
 
-    // Dry bus
     const dryGain = ctx.createGain();
     dryGain.gain.value = 1.0;
     merger.connect(dryGain);
@@ -983,7 +1066,6 @@
     merger.connect(echoFilter);
 
     if (echoMode === 'pingpong') {
-      // Left delay feeds Right delay, Right feeds Left
       echoFilter.connect(delayL);
       delayL.connect(echoMerger, 0, 0);
       delayL.connect(fbL);
@@ -993,7 +1075,6 @@
       delayR.connect(fbR);
       fbR.connect(delayL);
     } else {
-      // Classic parallel stereo echo
       echoFilter.connect(delayL);
       echoFilter.connect(delayR);
       delayL.connect(fbL);
@@ -1097,7 +1178,6 @@
 
   document.getElementById('stopBtn').addEventListener('click', stopAudio);
 
-  // A/B Bypass Toggle
   document.getElementById('bypassBtn').addEventListener('click', (e) => {
     isBypassed = !isBypassed;
     e.target.classList.toggle('active', isBypassed);
@@ -1130,7 +1210,6 @@
     liveGraph.revWet.gain.value = document.getElementById('revToggle').checked ? (v / 100) * 1.3 : 0;
   });
 
-  // Decay requires regenerating impulse buffer
   document.getElementById('revDecay').addEventListener('input', (e) => {
     const v = parseFloat(e.target.value);
     document.getElementById('decayVal').textContent = v.toFixed(1) + 's';
@@ -1154,7 +1233,6 @@
     liveGraph.echoWet.gain.value = document.getElementById('echoToggle').checked ? (v / 100) : 0;
   });
 
-  // Effect ON/OFF Toggles
   ['eqToggle', 'revToggle', 'echoToggle'].forEach(id => {
     document.getElementById(id).addEventListener('change', () => {
       updateDockIndicators();
@@ -1176,11 +1254,32 @@
     document.getElementById('fmtWav').classList.toggle('active', fmt === 'wav');
   }
 
-  // --- FAST OFFLINE RENDER ENGINE (PREVIEW & FULL EXPORT) ---
+  // --- PROGRESS UI HELPER ---
+  function setRenderUIState(isRendering, pct = 0, text = "") {
+    const wrap = document.getElementById('renderProgressWrap');
+    const fill = document.getElementById('renderProgressFill');
+    const status = document.getElementById('renderStatus');
+
+    document.getElementById('preview8sBtn').disabled = isRendering;
+    document.getElementById('previewFullBtn').disabled = isRendering;
+    document.getElementById('fullRenderBtn').disabled = isRendering;
+
+    if (isRendering) {
+      wrap.style.display = 'block';
+      fill.style.width = pct + '%';
+    } else if (pct === 100) {
+      fill.style.width = '100%';
+    } else {
+      wrap.style.display = 'none';
+    }
+    status.textContent = text;
+  }
+
+  // --- FAST OFFLINE RENDER ENGINE ---
   async function renderOfflineSegment(startSec, durationSec) {
     const sampleRate = audioBuffer.sampleRate;
-    // Add 1.5s tail for reverb/echo decay on full export
-    const tail = (startSec === 0 && durationSec === audioBuffer.duration) ? 1.5 : 0.5;
+    const isFull = (startSec === 0 && durationSec === audioBuffer.duration);
+    const tail = isFull ? 1.5 : 0.5;
     const totalFrames = Math.ceil((durationSec + tail) * sampleRate);
 
     const offlineCtx = new OfflineAudioContext(2, totalFrames, sampleRate);
@@ -1193,12 +1292,12 @@
     return await offlineCtx.startRendering();
   }
 
-  // 1. Small Rendered Preview (8 Seconds from current playhead)
-  document.getElementById('previewRenderBtn').addEventListener('click', async () => {
+  // 1. Small Rendered Preview (8 Seconds)
+  document.getElementById('preview8sBtn').addEventListener('click', async () => {
     if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
-    const btn = document.getElementById('previewRenderBtn');
-    btn.textContent = "Rendering...";
-    btn.disabled = true;
+    const badge = document.getElementById('previewBadge');
+    badge.textContent = "Rendering 8s...";
+    setRenderUIState(true, 45, "⚡ Rendering 8s sample preview...");
 
     try {
       pauseAudio();
@@ -1206,6 +1305,7 @@
       const clipDur = Math.min(8, audioBuffer.duration - startPos);
 
       const renderedBuf = await renderOfflineSegment(startPos, clipDur);
+      setRenderUIState(true, 85, "📦 Preparing audio player...");
       const wavBlob = audioBufferToWavBlob(renderedBuf);
       const url = URL.createObjectURL(wavBlob);
 
@@ -1213,42 +1313,65 @@
       player.src = url;
       player.style.display = 'block';
       player.play();
+
+      badge.textContent = "8s Sample Ready";
+      setRenderUIState(false, 100, "✅ 8s Sample Preview Ready!");
     } catch (err) {
-      alert("Preview Error: " + err.message);
-    } finally {
-      btn.textContent = "Render 8s Sample";
-      btn.disabled = false;
+      badge.textContent = "Error";
+      setRenderUIState(false, 0, "❌ Preview Error: " + err.message);
     }
   });
 
-  // 2. Full Audio Fast Export (MP3 via Web Worker or WAV)
+  // 2. Full Audio Rendered Preview (Listen to Complete Processed Audio before Download)
+  document.getElementById('previewFullBtn').addEventListener('click', async () => {
+    if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
+    const badge = document.getElementById('previewBadge');
+    badge.textContent = "Rendering Full...";
+    setRenderUIState(true, 35, "⚡ Rendering full audio preview...");
+
+    try {
+      pauseAudio();
+      const renderedBuf = await renderOfflineSegment(0, audioBuffer.duration);
+      setRenderUIState(true, 80, "🎧 Loading full track into preview player...");
+      const wavBlob = audioBufferToWavBlob(renderedBuf);
+      const url = URL.createObjectURL(wavBlob);
+
+      const player = document.getElementById('previewAudioPlayer');
+      player.src = url;
+      player.style.display = 'block';
+      player.play();
+
+      badge.textContent = `Full Audio (${formatTime(audioBuffer.duration)})`;
+      setRenderUIState(false, 100, "✅ Full Audio Preview Ready!");
+    } catch (err) {
+      badge.textContent = "Error";
+      setRenderUIState(false, 0, "❌ Full Preview Error: " + err.message);
+    }
+  });
+
+  // 3. Full Audio Fast Export & Download
   document.getElementById('fullRenderBtn').addEventListener('click', async () => {
     if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
-    const btn = document.getElementById('fullRenderBtn');
-    const status = document.getElementById('renderStatus');
-    btn.disabled = true;
-    status.textContent = "⚡ Processing DSP Effects...";
+    setRenderUIState(true, 25, "⚡ Processing 7-Band EQ, 3D Reverb & Echo...");
 
     try {
       pauseAudio();
       const renderedBuf = await renderOfflineSegment(0, audioBuffer.duration);
 
       if (exportFormat === 'wav') {
-        status.textContent = "📦 Packaging Lossless WAV...";
+        setRenderUIState(true, 80, "📦 Packaging Lossless WAV...");
         const blob = audioBufferToWavBlob(renderedBuf);
         triggerDownload(blob, `${fileName}_Studio3D.wav`);
-        status.textContent = "✅ WAV Export Complete!";
+        setRenderUIState(false, 100, "✅ WAV Download Started!");
       } else {
         const kbps = exportFormat === 'mp3_320' ? 320 : 128;
-        status.textContent = `🚀 Fast Encoding MP3 (${kbps}kbps)...`;
+        setRenderUIState(true, 60, `🚀 Encoding High-Speed MP3 (${kbps}kbps)...`);
         const mp3Blob = await encodeMp3Fast(renderedBuf, kbps);
         triggerDownload(mp3Blob, `${fileName}_Studio3D_${kbps}k.mp3`);
-        status.textContent = "✅ MP3 Export Complete!";
+        setRenderUIState(false, 100, `✅ MP3 (${kbps}kbps) Download Started!`);
       }
     } catch (err) {
-      status.textContent = "❌ Error: " + err.message;
-    } finally {
-      btn.disabled = false;
+      setRenderUIState(false, 0, "❌ Error: " + err.message);
     }
   });
 
@@ -1263,7 +1386,6 @@
       const right = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : left;
       const sampleRate = buffer.sampleRate;
 
-      // Convert Float32 to Int16
       const len = left.length;
       const leftInt = new Int16Array(len);
       const rightInt = new Int16Array(len);
