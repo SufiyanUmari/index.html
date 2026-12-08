@@ -12,7 +12,6 @@
       --bg-panel: #181b22;
       --bg-card: #21252f;
       --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
       --gold: #f59e0b;
       --green: #10b981;
       --red: #ef4444;
@@ -42,7 +41,7 @@
     .top-bar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px 14px;
       z-index: 20;
       box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
@@ -51,13 +50,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .app-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -70,7 +68,7 @@
 
     .top-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
@@ -78,15 +76,15 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.15s ease;
     }
 
@@ -95,7 +93,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -111,6 +109,12 @@
       color: #052e16;
     }
 
+    .btn-danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
     .btn-bypass.active {
       background: var(--gold);
       color: #000;
@@ -121,7 +125,7 @@
     .waveform-box {
       position: relative;
       width: 100%;
-      height: 56px;
+      height: 52px;
       background: #090a0d;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -161,13 +165,13 @@
     }
 
     .btn-play {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--green);
       color: #000;
       border: none;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: bold;
       display: flex;
       align-items: center;
@@ -176,7 +180,7 @@
     }
 
     .time-display {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
     }
@@ -186,19 +190,75 @@
       align-items: center;
       gap: 6px;
       flex: 1;
-      max-width: 155px;
+      max-width: 145px;
     }
 
     .master-vol label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
+    }
+
+    /* --- PRESETS RIBBON --- */
+    .presets-bar {
+      background: #13161c;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .presets-bar::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .preset-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .preset-chip.active-preset {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+    }
+
+    .preset-chip .del-preset {
+      color: var(--red);
+      font-weight: 800;
+      margin-left: 3px;
+      padding: 0 3px;
+    }
+
+    .save-preset-btn {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px dashed var(--green);
+      color: var(--green);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* --- CENTER WORKSPACE --- */
     .workspace {
       flex: 1;
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -207,7 +267,7 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      padding: 24px;
+      padding: 22px;
       background: var(--bg-panel);
       border: 1px dashed var(--border);
       border-radius: 14px;
@@ -215,12 +275,12 @@
     }
 
     .empty-state h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 6px;
     }
 
     .empty-state p {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 14px;
       line-height: 1.4;
@@ -230,7 +290,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       display: none;
       animation: fadeIn 0.2s ease;
     }
@@ -248,13 +308,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
     .panel-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #fff;
     }
@@ -264,7 +324,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -302,13 +362,13 @@
 
     /* Sliders */
     .control-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .control-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-bottom: 5px;
       color: #d1d5db;
     }
@@ -345,7 +405,7 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .eq-scroll-container {
@@ -354,7 +414,7 @@
       background: #12141a;
       border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 10px 6px;
+      padding: 8px 6px;
     }
 
     .eq-grid {
@@ -371,12 +431,12 @@
       align-items: center;
       gap: 5px;
       background: rgba(255, 255, 255, 0.02);
-      padding: 6px 2px;
+      padding: 5px 2px;
       border-radius: 8px;
     }
 
     .eq-db {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
@@ -405,7 +465,7 @@
     }
 
     .eq-slider-wrap {
-      height: 105px;
+      height: 100px;
       width: 36px;
       display: flex;
       align-items: center;
@@ -413,12 +473,12 @@
     }
 
     input[type="range"].vertical-eq {
-      width: 96px;
+      width: 92px;
       transform: rotate(-90deg);
     }
 
     .eq-freq {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -430,7 +490,7 @@
       padding: 3px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .seg-btn {
@@ -439,7 +499,7 @@
       border: none;
       color: var(--text-muted);
       padding: 7px 6px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       border-radius: 6px;
       cursor: pointer;
@@ -450,13 +510,41 @@
       color: #fff;
     }
 
-    /* Export & Preview Box */
+    /* Export & Custom Short Preview Box */
     .preview-box {
       background: #12141a;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px;
       margin-bottom: 12px;
+    }
+
+    .custom-dur-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: var(--bg-panel);
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .custom-dur-row label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .custom-dur-input {
+      width: 62px;
+      background: #090a0d;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
     }
 
     .preview-btn-row {
@@ -473,16 +561,28 @@
       border-radius: 8px;
     }
 
-    /* Rendering Progress Bar */
+    /* Rendering Progress & Cancel */
     .render-progress-wrap {
       margin-top: 10px;
       display: none;
+      background: #12141a;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .render-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
     }
 
     .render-progress-bar {
       width: 100%;
       height: 8px;
-      background: #12141a;
+      background: #090a0d;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -496,11 +596,9 @@
     }
 
     .progress-status {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--gold);
-      text-align: center;
-      margin-top: 6px;
-      min-height: 18px;
+      flex: 1;
     }
 
     /* --- BOTTOM TOGGLE DOCK --- */
@@ -518,9 +616,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 9px 4px;
+      padding: 8px 4px;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -583,11 +681,17 @@
     </div>
   </div>
 
+  <!-- STUDIO PRESETS & SAVED PRESETS BAR -->
+  <div class="presets-bar" id="presetsBar">
+    <button class="save-preset-btn" onclick="saveCurrentPreset()">+ Save Preset</button>
+    <!-- Built-in & Custom presets render here -->
+  </div>
+
   <!-- CENTER WORKSPACE: Collapsible Panels -->
   <div class="workspace" id="workspace">
     <div class="empty-state" id="emptyState">
       <h3>آڈیو فائل منتخب کریں</h3>
-      <p>MP3, WAV, M4A یا کوئی بھی آڈیو فائل اپ لوڈ کریں، نیچے دیے گئے ٹوگل بٹنز سے 7-Band EQ، 3D Reverb اور Ping-Pong Echo سیٹ کریں۔</p>
+      <p>MP3, WAV, M4A یا کوئی بھی آڈیو فائل اپ لوڈ کریں، اوپر سے پری سیٹ چنیں یا نیچے دیے گئے بٹنز سے 7-Band EQ، Hall 3D Reverb اور Echo سیٹ کریں۔</p>
       <button class="btn btn-primary" onclick="document.getElementById('audioFileInput').click()">📂 Select Audio File</button>
     </div>
 
@@ -602,17 +706,17 @@
       </div>
 
       <div class="eq-presets">
-        <button class="btn" onclick="applyEqPreset('flat')">Flat</button>
-        <button class="btn" onclick="applyEqPreset('vocal')">Vocal Clarity</button>
-        <button class="btn" onclick="applyEqPreset('warm')">Warm Bass</button>
-        <button class="btn" onclick="applyEqPreset('crisp')">Studio Crisp</button>
+        <button class="btn" onclick="applyEqCurve('flat')">Flat</button>
+        <button class="btn" onclick="applyEqCurve('vocal')">Vocal Clarity</button>
+        <button class="btn" onclick="applyEqCurve('soothing')">Soothing Warm</button>
+        <button class="btn" onclick="applyEqCurve('crisp')">Studio Crisp</button>
       </div>
 
       <div class="eq-scroll-container">
         <div class="eq-grid" id="eqGrid"></div>
       </div>
 
-      <div class="control-group" style="margin-top: 12px; margin-bottom: 0;">
+      <div class="control-group" style="margin-top: 11px; margin-bottom: 0;">
         <div class="control-label">
           <span>Vocal Compressor (Auto Level Balance)</span>
           <span class="control-val" id="compVal">40%</span>
@@ -621,10 +725,10 @@
       </div>
     </div>
 
-    <!-- 2. REVERB & 3D SPATIAL PANEL -->
+    <!-- 2. REVERB & 3D SPATIAL HALL PANEL -->
     <div class="panel-card" id="panel-reverb">
       <div class="panel-header">
-        <span class="panel-title">🌌 Reverb & 3D Spatial Audio</span>
+        <span class="panel-title">🌌 Hall Reverb & 3D Spatial Audio</span>
         <label class="switch-wrap">
           <span>Active</span>
           <input type="checkbox" class="toggle-switch" id="revToggle" checked />
@@ -633,34 +737,42 @@
 
       <div class="control-group">
         <div class="control-label">
-          <span>3D Spatial Width (Stereo Surround)</span>
-          <span class="control-val" id="widthVal">135%</span>
+          <span>Width of Hall (Reverb Stereo Spread)</span>
+          <span class="control-val" id="hallWidthVal">85%</span>
         </div>
-        <input type="range" id="spatialWidth" min="100" max="200" value="135" />
+        <input type="range" id="hallWidth" min="0" max="100" value="85" />
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span>Room Size / Decay Time</span>
-          <span class="control-val" id="decayVal">2.2s</span>
+          <span>3D Spatial Audio (Surround Depth)</span>
+          <span class="control-val" id="widthVal">140%</span>
         </div>
-        <input type="range" id="revDecay" min="0.4" max="5.5" step="0.1" value="2.2" />
+        <input type="range" id="spatialWidth" min="100" max="200" value="140" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Room / Hall Decay Time</span>
+          <span class="control-val" id="decayVal">2.6s</span>
+        </div>
+        <input type="range" id="revDecay" min="0.4" max="6.5" step="0.1" value="2.6" />
       </div>
 
       <div class="control-group">
         <div class="control-label">
           <span>Pre-Delay (Vocal Clarity Gap)</span>
-          <span class="control-val" id="predelayVal">25ms</span>
+          <span class="control-val" id="predelayVal">30ms</span>
         </div>
-        <input type="range" id="revPredelay" min="0" max="100" step="5" value="25" />
+        <input type="range" id="revPredelay" min="0" max="120" step="5" value="30" />
       </div>
 
       <div class="control-group" style="margin-bottom: 0;">
         <div class="control-label">
           <span>Reverb Mix (Wet Level)</span>
-          <span class="control-val" id="revMixVal">28%</span>
+          <span class="control-val" id="revMixVal">34%</span>
         </div>
-        <input type="range" id="revMix" min="0" max="85" value="28" />
+        <input type="range" id="revMix" min="0" max="90" value="34" />
       </div>
     </div>
 
@@ -682,9 +794,9 @@
       <div class="control-group">
         <div class="control-label">
           <span>Delay Time</span>
-          <span class="control-val" id="delayTimeVal">320ms</span>
+          <span class="control-val" id="delayTimeVal">340ms</span>
         </div>
-        <input type="range" id="echoTime" min="80" max="900" step="10" value="320" />
+        <input type="range" id="echoTime" min="80" max="900" step="10" value="340" />
       </div>
 
       <div class="control-group">
@@ -697,10 +809,10 @@
 
       <div class="control-group">
         <div class="control-label">
-          <span>Echo Tone (Warmth Filter)</span>
-          <span class="control-val" id="echoToneVal">3500 Hz</span>
+          <span>Echo Tone (Soothing Warmth)</span>
+          <span class="control-val" id="echoToneVal">3200 Hz</span>
         </div>
-        <input type="range" id="echoTone" min="800" max="8000" step="100" value="3500" />
+        <input type="range" id="echoTone" min="800" max="8000" step="100" value="3200" />
       </div>
 
       <div class="control-group" style="margin-bottom: 0;">
@@ -712,22 +824,29 @@
       </div>
     </div>
 
-    <!-- 4. FAST RENDER & PREVIEW PANEL -->
+    <!-- 4. FAST RENDER, CUSTOM PREVIEW & CANCEL PANEL -->
     <div class="panel-card" id="panel-export">
       <div class="panel-header">
         <span class="panel-title">⚡ Fast Render & Audio Preview</span>
       </div>
 
-      <!-- Rendered Preview Box (8s Sample OR Full Audio) -->
+      <!-- Rendered Preview Box (30s / Custom OR Full Audio) -->
       <div class="preview-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.84rem; font-weight:700; color:#fff;">🎧 Rendered Audio Preview</span>
           <span id="previewBadge" style="font-size:0.72rem; color:var(--gold);">Ready</span>
         </div>
-        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">ڈاؤن لوڈ کرنے سے پہلے 8 سیکنڈ کا سیمپل یا پوری رینڈر شدہ آڈیو یہاں سنیں:</p>
+
+        <div class="custom-dur-row">
+          <label for="customPreviewSec">Short Preview Sec:</label>
+          <input type="number" id="customPreviewSec" class="custom-dur-input" min="3" max="300" value="30" />
+          <button class="btn" style="padding:4px 8px; font-size:0.72rem;" onclick="document.getElementById('customPreviewSec').value=10">10s</button>
+          <button class="btn" style="padding:4px 8px; font-size:0.72rem;" onclick="document.getElementById('customPreviewSec').value=30">30s</button>
+          <button class="btn" style="padding:4px 8px; font-size:0.72rem;" onclick="document.getElementById('customPreviewSec').value=60">60s</button>
+        </div>
 
         <div class="preview-btn-row">
-          <button class="btn" id="preview8sBtn">⚡ 8s Sample Preview</button>
+          <button class="btn" id="previewShortBtn">⚡ Short Preview</button>
           <button class="btn btn-green" id="previewFullBtn">🎧 Full Audio Preview</button>
         </div>
 
@@ -746,13 +865,16 @@
         🚀 Fast Render & Download Full Audio
       </button>
 
-      <!-- Live Rendering Progress -->
+      <!-- Live Rendering Progress + CANCEL BUTTON -->
       <div class="render-progress-wrap" id="renderProgressWrap">
+        <div class="render-progress-top">
+          <div class="progress-status" id="renderStatus">Rendering...</div>
+          <button class="btn btn-danger" id="cancelRenderBtn" style="padding:4px 10px; font-size:0.75rem;">✖ Cancel</button>
+        </div>
         <div class="render-progress-bar">
           <div class="render-progress-fill" id="renderProgressFill"></div>
         </div>
       </div>
-      <div class="progress-status" id="renderStatus"></div>
     </div>
   </div>
 
@@ -764,7 +886,7 @@
     </button>
     <button class="dock-btn effect-on" id="dock-reverb" onclick="togglePanel('reverb')">
       <span class="dot"></span>
-      <span>🌌 3D Reverb</span>
+      <span>🌌 3D Hall</span>
     </button>
     <button class="dock-btn" id="dock-echo" onclick="togglePanel('echo')">
       <span class="dot"></span>
@@ -791,13 +913,214 @@
   let pauseOffset = 0;
   let animFrameId = null;
 
-  let echoMode = 'pingpong'; // 'pingpong' | 'classic'
-  let exportFormat = 'mp3_320'; // 'mp3_320' | 'mp3_128' | 'wav'
+  let echoMode = 'pingpong';
+  let exportFormat = 'mp3_320';
   let activePanel = null;
+  let activePresetName = null;
+
+  // Render Cancellation State
+  let renderCancelled = false;
+  let activeWorker = null;
 
   // Live Audio Nodes
   let sourceNode = null;
   let liveGraph = null;
+
+  // --- BUILT-IN & SAVED PRESETS ---
+  const BUILTIN_PRESETS = [
+    {
+      name: "✨ Soothing High Reverb",
+      builtin: true,
+      eqOn: true,
+      eq: [-2, 1.5, -1.5, 1, 3, 2.5, 2],
+      comp: 45,
+      revOn: true,
+      hallWidth: 95,
+      spatialWidth: 165,
+      decay: 4.2,
+      predelay: 40,
+      revMix: 52,
+      echoOn: true,
+      echoMode: 'pingpong',
+      echoTime: 380,
+      echoFeedback: 32,
+      echoTone: 2600,
+      echoMix: 20
+    },
+    {
+      name: "🕌 Grand 3D Hall",
+      builtin: true,
+      eqOn: true,
+      eq: [-3, 0, -2, 1.5, 4, 3, 2.5],
+      comp: 50,
+      revOn: true,
+      hallWidth: 100,
+      spatialWidth: 180,
+      decay: 4.8,
+      predelay: 50,
+      revMix: 58,
+      echoOn: true,
+      echoMode: 'pingpong',
+      echoTime: 420,
+      echoFeedback: 28,
+      echoTone: 2800,
+      echoMix: 18
+    },
+    {
+      name: "🎙️ Velvet Vocal & Glow",
+      builtin: true,
+      eqOn: true,
+      eq: [-1.5, 2, -1, 1.5, 3.5, 2, 1.5],
+      comp: 45,
+      revOn: true,
+      hallWidth: 80,
+      spatialWidth: 145,
+      decay: 2.8,
+      predelay: 30,
+      revMix: 36,
+      echoOn: false,
+      echoMode: 'pingpong',
+      echoTime: 320,
+      echoFeedback: 25,
+      echoTone: 3200,
+      echoMix: 15
+    },
+    {
+      name: "🎯 Crystal Speech",
+      builtin: true,
+      eqOn: true,
+      eq: [-4, -1.5, -2, 2.5, 5, 3.5, 2],
+      comp: 55,
+      revOn: true,
+      hallWidth: 55,
+      spatialWidth: 120,
+      decay: 1.3,
+      predelay: 20,
+      revMix: 18,
+      echoOn: false,
+      echoMode: 'classic',
+      echoTime: 250,
+      echoFeedback: 20,
+      echoTone: 3500,
+      echoMix: 12
+    }
+  ];
+
+  function getSavedPresets() {
+    try {
+      return JSON.parse(localStorage.getItem('vocal3d_user_presets') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderPresetsBar() {
+    const bar = document.getElementById('presetsBar');
+    bar.innerHTML = `<button class="save-preset-btn" onclick="saveCurrentPreset()">+ Save Preset</button>`;
+
+    const allPresets = [...BUILTIN_PRESETS, ...getSavedPresets()];
+    allPresets.forEach((p, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'preset-chip' + (activePresetName === p.name ? ' active-preset' : '');
+      chip.innerHTML = `<span>${p.name}</span>`;
+      chip.onclick = (e) => {
+        if (e.target.classList.contains('del-preset')) return;
+        applyFullPreset(p);
+      };
+
+      if (!p.builtin) {
+        const del = document.createElement('span');
+        del.className = 'del-preset';
+        del.textContent = '×';
+        del.title = 'Delete Preset';
+        del.onclick = (e) => {
+          e.stopPropagation();
+          deleteUserPreset(p.name);
+        };
+        chip.appendChild(del);
+      }
+
+      bar.appendChild(chip);
+    });
+  }
+
+  function saveCurrentPreset() {
+    const name = prompt("Enter a name for this preset (e.g., My Naat Reverb):");
+    if (!name || !name.trim()) return;
+    const cleanName = "⭐ " + name.trim();
+
+    const newPreset = {
+      name: cleanName,
+      builtin: false,
+      eqOn: document.getElementById('eqToggle').checked,
+      eq: [...eqGains],
+      comp: parseFloat(document.getElementById('compAmount').value),
+      revOn: document.getElementById('revToggle').checked,
+      hallWidth: parseFloat(document.getElementById('hallWidth').value),
+      spatialWidth: parseFloat(document.getElementById('spatialWidth').value),
+      decay: parseFloat(document.getElementById('revDecay').value),
+      predelay: parseFloat(document.getElementById('revPredelay').value),
+      revMix: parseFloat(document.getElementById('revMix').value),
+      echoOn: document.getElementById('echoToggle').checked,
+      echoMode: echoMode,
+      echoTime: parseFloat(document.getElementById('echoTime').value),
+      echoFeedback: parseFloat(document.getElementById('echoFeedback').value),
+      echoTone: parseFloat(document.getElementById('echoTone').value),
+      echoMix: parseFloat(document.getElementById('echoMix').value)
+    };
+
+    const existing = getSavedPresets().filter(p => p.name !== cleanName);
+    existing.push(newPreset);
+    localStorage.setItem('vocal3d_user_presets', JSON.stringify(existing));
+    activePresetName = cleanName;
+    renderPresetsBar();
+  }
+
+  function deleteUserPreset(name) {
+    if (!confirm(`Delete preset "${name}"?`)) return;
+    const updated = getSavedPresets().filter(p => p.name !== name);
+    localStorage.setItem('vocal3d_user_presets', JSON.stringify(updated));
+    if (activePresetName === name) activePresetName = null;
+    renderPresetsBar();
+  }
+
+  function applyFullPreset(p) {
+    activePresetName = p.name;
+
+    // EQ & Compressor
+    document.getElementById('eqToggle').checked = p.eqOn;
+    p.eq.forEach((val, i) => updateEqBandValue(i, val));
+    setSliderVal('compAmount', p.comp);
+
+    // Reverb & Hall 3D
+    document.getElementById('revToggle').checked = p.revOn;
+    setSliderVal('hallWidth', p.hallWidth);
+    setSliderVal('spatialWidth', p.spatialWidth);
+    setSliderVal('revDecay', p.decay);
+    setSliderVal('revPredelay', p.predelay);
+    setSliderVal('revMix', p.revMix);
+
+    // Echo
+    document.getElementById('echoToggle').checked = p.echoOn;
+    echoMode = p.echoMode || 'pingpong';
+    document.getElementById('modePingPong').classList.toggle('active', echoMode === 'pingpong');
+    document.getElementById('modeClassic').classList.toggle('active', echoMode === 'classic');
+    setSliderVal('echoTime', p.echoTime);
+    setSliderVal('echoFeedback', p.echoFeedback);
+    setSliderVal('echoTone', p.echoTone);
+    setSliderVal('echoMix', p.echoMix);
+
+    updateDockIndicators();
+    renderPresetsBar();
+    if (isPlaying) playAudio();
+  }
+
+  function setSliderVal(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = val;
+    el.dispatchEvent(new Event('input'));
+  }
 
   // --- INITIALIZE 7-BAND EQ WITH +/- BUTTONS ---
   const eqGrid = document.getElementById('eqGrid');
@@ -806,11 +1129,11 @@
     band.className = 'eq-band';
     band.innerHTML = `
       <span class="eq-db" id="eqDb-${idx}">0dB</span>
-      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, 0.5)" title="Increase ${EQ_LABELS[idx]}">+</button>
+      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, 0.5)">+</button>
       <div class="eq-slider-wrap">
         <input type="range" class="vertical-eq" id="eqSlider-${idx}" min="-12" max="12" step="0.5" value="0" data-idx="${idx}" />
       </div>
-      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, -0.5)" title="Decrease ${EQ_LABELS[idx]}">−</button>
+      <button type="button" class="eq-step-btn" onclick="stepEqBand(${idx}, -0.5)">−</button>
       <span class="eq-freq">${EQ_LABELS[idx]}</span>
     `;
     eqGrid.appendChild(band);
@@ -834,20 +1157,18 @@
   document.querySelectorAll('.vertical-eq').forEach(slider => {
     slider.addEventListener('input', (e) => {
       const idx = parseInt(e.target.dataset.idx);
-      const val = parseFloat(e.target.value);
-      updateEqBandValue(idx, val);
+      updateEqBandValue(idx, parseFloat(e.target.value));
     });
   });
 
-  function applyEqPreset(type) {
-    const presets = {
-      flat:  [0, 0, 0, 0, 0, 0, 0],
-      vocal: [-3, -1, -2, 2, 4.5, 3, 2],
-      warm:  [4, 3, 1, -1, 1.5, 1, 0],
-      crisp: [-2, 0, -1.5, 1, 3.5, 5, 4]
+  function applyEqCurve(type) {
+    const curves = {
+      flat:     [0, 0, 0, 0, 0, 0, 0],
+      vocal:    [-3, -1, -2, 2, 4.5, 3, 2],
+      soothing: [-2, 2, -1.5, 1, 2.5, 2, 1.5],
+      crisp:    [-2, 0, -1.5, 1, 3.5, 5, 4]
     };
-    const vals = presets[type] || presets.flat;
-    vals.forEach((v, idx) => updateEqBandValue(idx, v));
+    (curves[type] || curves.flat).forEach((v, idx) => updateEqBandValue(idx, v));
   }
 
   // --- BOTTOM TOGGLE PANEL LOGIC ---
@@ -901,7 +1222,7 @@
     updatePlayheadUI();
     drawWaveform(audioBuffer);
 
-    if (!activePanel) togglePanel('eq');
+    if (!activePanel) togglePanel('reverb');
   });
 
   function drawWaveform(buffer) {
@@ -938,22 +1259,31 @@
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     pauseOffset = ratio * audioBuffer.duration;
     updatePlayheadUI();
-    if (isPlaying) {
-      playAudio();
-    }
+    if (isPlaying) playAudio();
   });
 
-  // --- IMPULSE RESPONSE GENERATOR FOR REVERB ---
-  function createImpulseResponse(ctx, duration, decayRate = 2.5) {
+  // --- HALL IMPULSE RESPONSE WITH STEREO HALL WIDTH ---
+  function createHallImpulseResponse(ctx, duration, hallWidthPct = 85, decayRate = 2.3) {
     const sampleRate = ctx.sampleRate;
     const length = Math.floor(sampleRate * duration);
     const impulse = ctx.createBuffer(2, length, sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const channelData = impulse.getChannelData(ch);
-      for (let i = 0; i < length; i++) {
-        const n = i / length;
-        channelData[i] = (Math.random() * 2 - 1) * Math.pow(1 - n, decayRate);
-      }
+    const leftData = impulse.getChannelData(0);
+    const rightData = impulse.getChannelData(1);
+
+    // width = 0 -> mono hall reflections; width = 1 -> wide stereo hall reflections
+    const width = Math.max(0, Math.min(1, hallWidthPct / 100));
+
+    for (let i = 0; i < length; i++) {
+      const n = i / length;
+      const env = Math.pow(1 - n, decayRate);
+      const noiseL = (Math.random() * 2 - 1) * env;
+      const noiseR = (Math.random() * 2 - 1) * env;
+
+      const mid = (noiseL + noiseR) * 0.5;
+      const side = (noiseL - noiseR) * 0.5 * width;
+
+      leftData[i] = mid + side;
+      rightData[i] = mid - side;
     }
     return impulse;
   }
@@ -987,7 +1317,7 @@
 
     eqNodes[eqNodes.length - 1].connect(compressor);
 
-    // 3. 3D Spatial Stereo Width (Mid-Side Matrix)
+    // 3. 3D Spatial Stereo Width (Mid-Side Surround Matrix)
     const revActive = document.getElementById('revToggle').checked && !isBypassed;
     const widthFactor = revActive ? parseFloat(document.getElementById('spatialWidth').value) / 100 : 1.0;
 
@@ -1022,20 +1352,27 @@
     dryGain.gain.value = 1.0;
     merger.connect(dryGain);
 
-    // 4. Reverb Bus
+    // 4. Hall Reverb Bus (with Hall Width & Warm Lowpass Damping)
     const preDelay = ctx.createDelay(0.5);
     preDelay.delayTime.value = parseFloat(document.getElementById('revPredelay').value) / 1000;
 
     const convolver = ctx.createConvolver();
     const decaySec = parseFloat(document.getElementById('revDecay').value);
-    convolver.buffer = createImpulseResponse(ctx, decaySec, 2.4);
+    const hallWidthPct = parseFloat(document.getElementById('hallWidth').value);
+    convolver.buffer = createHallImpulseResponse(ctx, decaySec, hallWidthPct, 2.3);
+
+    // Warm smoothing filter on reverb tail so high reverb sounds silky/soothing
+    const revDamping = ctx.createBiquadFilter();
+    revDamping.type = 'lowpass';
+    revDamping.frequency.value = 5200;
 
     const revWet = ctx.createGain();
-    revWet.gain.value = revActive ? (parseFloat(document.getElementById('revMix').value) / 100) * 1.3 : 0;
+    revWet.gain.value = revActive ? (parseFloat(document.getElementById('revMix').value) / 100) * 1.4 : 0;
 
     merger.connect(preDelay);
     preDelay.connect(convolver);
-    convolver.connect(revWet);
+    convolver.connect(revDamping);
+    revDamping.connect(revWet);
 
     // 5. Echo / Ping-Pong Delay Bus
     const echoActive = document.getElementById('echoToggle').checked && !isBypassed;
@@ -1207,16 +1544,21 @@
     liveGraph.preDelay.delayTime.value = v / 1000;
   });
   bindLiveParam('revMix', 'revMixVal', '%', v => {
-    liveGraph.revWet.gain.value = document.getElementById('revToggle').checked ? (v / 100) * 1.3 : 0;
+    liveGraph.revWet.gain.value = document.getElementById('revToggle').checked ? (v / 100) * 1.4 : 0;
   });
 
-  document.getElementById('revDecay').addEventListener('input', (e) => {
-    const v = parseFloat(e.target.value);
-    document.getElementById('decayVal').textContent = v.toFixed(1) + 's';
+  function rebuildLiveHallImpulse() {
+    const decay = parseFloat(document.getElementById('revDecay').value);
+    const hallW = parseFloat(document.getElementById('hallWidth').value);
+    document.getElementById('decayVal').textContent = decay.toFixed(1) + 's';
+    document.getElementById('hallWidthVal').textContent = hallW + '%';
     if (liveGraph && audioCtx) {
-      liveGraph.convolver.buffer = createImpulseResponse(audioCtx, v, 2.4);
+      liveGraph.convolver.buffer = createHallImpulseResponse(audioCtx, decay, hallW, 2.3);
     }
-  });
+  }
+
+  document.getElementById('revDecay').addEventListener('input', rebuildLiveHallImpulse);
+  document.getElementById('hallWidth').addEventListener('input', rebuildLiveHallImpulse);
 
   bindLiveParam('echoTime', 'delayTimeVal', 'ms', v => {
     liveGraph.delayL.delayTime.value = v / 1000;
@@ -1254,32 +1596,49 @@
     document.getElementById('fmtWav').classList.toggle('active', fmt === 'wav');
   }
 
-  // --- PROGRESS UI HELPER ---
+  // --- RENDER PROGRESS & CANCEL HANDLER ---
   function setRenderUIState(isRendering, pct = 0, text = "") {
     const wrap = document.getElementById('renderProgressWrap');
     const fill = document.getElementById('renderProgressFill');
     const status = document.getElementById('renderStatus');
+    const cancelBtn = document.getElementById('cancelRenderBtn');
 
-    document.getElementById('preview8sBtn').disabled = isRendering;
+    document.getElementById('previewShortBtn').disabled = isRendering;
     document.getElementById('previewFullBtn').disabled = isRendering;
     document.getElementById('fullRenderBtn').disabled = isRendering;
 
     if (isRendering) {
       wrap.style.display = 'block';
+      cancelBtn.style.display = 'inline-flex';
       fill.style.width = pct + '%';
-    } else if (pct === 100) {
-      fill.style.width = '100%';
+      status.textContent = text;
     } else {
-      wrap.style.display = 'none';
+      cancelBtn.style.display = 'none';
+      if (text) {
+        wrap.style.display = 'block';
+        fill.style.width = pct + '%';
+        status.textContent = text;
+      } else {
+        wrap.style.display = 'none';
+      }
     }
-    status.textContent = text;
   }
+
+  document.getElementById('cancelRenderBtn').addEventListener('click', () => {
+    renderCancelled = true;
+    if (activeWorker) {
+      activeWorker.terminate();
+      activeWorker = null;
+    }
+    document.getElementById('previewBadge').textContent = "Cancelled";
+    setRenderUIState(false, 0, "🛑 Rendering cancelled by user.");
+  });
 
   // --- FAST OFFLINE RENDER ENGINE ---
   async function renderOfflineSegment(startSec, durationSec) {
     const sampleRate = audioBuffer.sampleRate;
     const isFull = (startSec === 0 && durationSec === audioBuffer.duration);
-    const tail = isFull ? 1.5 : 0.5;
+    const tail = isFull ? 1.8 : 0.6;
     const totalFrames = Math.ceil((durationSec + tail) * sampleRate);
 
     const offlineCtx = new OfflineAudioContext(2, totalFrames, sampleRate);
@@ -1292,39 +1651,49 @@
     return await offlineCtx.startRendering();
   }
 
-  // 1. Small Rendered Preview (8 Seconds)
-  document.getElementById('preview8sBtn').addEventListener('click', async () => {
+  // 1. Short Rendered Preview (30s or Custom Seconds)
+  document.getElementById('previewShortBtn').addEventListener('click', async () => {
     if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
+
+    const customSec = Math.max(3, parseFloat(document.getElementById('customPreviewSec').value) || 30);
+    renderCancelled = false;
     const badge = document.getElementById('previewBadge');
-    badge.textContent = "Rendering 8s...";
-    setRenderUIState(true, 45, "⚡ Rendering 8s sample preview...");
+    badge.textContent = `Rendering ${customSec}s...`;
+    setRenderUIState(true, 40, `⚡ Rendering ${customSec}s preview sample...`);
 
     try {
       pauseAudio();
       const startPos = Math.min(pauseOffset, Math.max(0, audioBuffer.duration - 2));
-      const clipDur = Math.min(8, audioBuffer.duration - startPos);
+      const clipDur = Math.min(customSec, audioBuffer.duration - startPos);
 
       const renderedBuf = await renderOfflineSegment(startPos, clipDur);
-      setRenderUIState(true, 85, "📦 Preparing audio player...");
-      const wavBlob = audioBufferToWavBlob(renderedBuf);
-      const url = URL.createObjectURL(wavBlob);
+      if (renderCancelled) return;
 
+      setRenderUIState(true, 85, "🎧 Loading preview player...");
+      const wavBlob = audioBufferToWavBlob(renderedBuf);
+      if (renderCancelled) return;
+
+      const url = URL.createObjectURL(wavBlob);
       const player = document.getElementById('previewAudioPlayer');
       player.src = url;
       player.style.display = 'block';
       player.play();
 
-      badge.textContent = "8s Sample Ready";
-      setRenderUIState(false, 100, "✅ 8s Sample Preview Ready!");
+      badge.textContent = `${Math.round(clipDur)}s Preview Ready`;
+      setRenderUIState(false, 100, `✅ ${Math.round(clipDur)}s Short Preview Ready!`);
     } catch (err) {
-      badge.textContent = "Error";
-      setRenderUIState(false, 0, "❌ Preview Error: " + err.message);
+      if (!renderCancelled) {
+        badge.textContent = "Error";
+        setRenderUIState(false, 0, "❌ Preview Error: " + err.message);
+      }
     }
   });
 
-  // 2. Full Audio Rendered Preview (Listen to Complete Processed Audio before Download)
+  // 2. Full Audio Rendered Preview
   document.getElementById('previewFullBtn').addEventListener('click', async () => {
     if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
+
+    renderCancelled = false;
     const badge = document.getElementById('previewBadge');
     badge.textContent = "Rendering Full...";
     setRenderUIState(true, 35, "⚡ Rendering full audio preview...");
@@ -1332,10 +1701,13 @@
     try {
       pauseAudio();
       const renderedBuf = await renderOfflineSegment(0, audioBuffer.duration);
+      if (renderCancelled) return;
+
       setRenderUIState(true, 80, "🎧 Loading full track into preview player...");
       const wavBlob = audioBufferToWavBlob(renderedBuf);
-      const url = URL.createObjectURL(wavBlob);
+      if (renderCancelled) return;
 
+      const url = URL.createObjectURL(wavBlob);
       const player = document.getElementById('previewAudioPlayer');
       player.src = url;
       player.style.display = 'block';
@@ -1344,39 +1716,52 @@
       badge.textContent = `Full Audio (${formatTime(audioBuffer.duration)})`;
       setRenderUIState(false, 100, "✅ Full Audio Preview Ready!");
     } catch (err) {
-      badge.textContent = "Error";
-      setRenderUIState(false, 0, "❌ Full Preview Error: " + err.message);
+      if (!renderCancelled) {
+        badge.textContent = "Error";
+        setRenderUIState(false, 0, "❌ Full Preview Error: " + err.message);
+      }
     }
   });
 
   // 3. Full Audio Fast Export & Download
   document.getElementById('fullRenderBtn').addEventListener('click', async () => {
     if (!audioBuffer) return alert("پہلے کوئی آڈیو فائل اپ لوڈ کریں۔");
-    setRenderUIState(true, 25, "⚡ Processing 7-Band EQ, 3D Reverb & Echo...");
+
+    renderCancelled = false;
+    setRenderUIState(true, 25, "⚡ Processing 7-Band EQ, 3D Hall Reverb & Echo...");
 
     try {
       pauseAudio();
       const renderedBuf = await renderOfflineSegment(0, audioBuffer.duration);
+      if (renderCancelled) return;
 
       if (exportFormat === 'wav') {
         setRenderUIState(true, 80, "📦 Packaging Lossless WAV...");
         const blob = audioBufferToWavBlob(renderedBuf);
+        if (renderCancelled) return;
         triggerDownload(blob, `${fileName}_Studio3D.wav`);
         setRenderUIState(false, 100, "✅ WAV Download Started!");
       } else {
         const kbps = exportFormat === 'mp3_320' ? 320 : 128;
-        setRenderUIState(true, 60, `🚀 Encoding High-Speed MP3 (${kbps}kbps)...`);
-        const mp3Blob = await encodeMp3Fast(renderedBuf, kbps);
+        setRenderUIState(true, 55, `🚀 Encoding MP3 (${kbps}kbps)...`);
+        const mp3Blob = await encodeMp3Fast(renderedBuf, kbps, (pct) => {
+          if (!renderCancelled) {
+            setRenderUIState(true, 55 + Math.round(pct * 0.42), `🚀 Encoding MP3 (${kbps}kbps): ${pct}%`);
+          }
+        });
+        if (renderCancelled) return;
         triggerDownload(mp3Blob, `${fileName}_Studio3D_${kbps}k.mp3`);
         setRenderUIState(false, 100, `✅ MP3 (${kbps}kbps) Download Started!`);
       }
     } catch (err) {
-      setRenderUIState(false, 0, "❌ Error: " + err.message);
+      if (!renderCancelled) {
+        setRenderUIState(false, 0, "❌ Error: " + err.message);
+      }
     }
   });
 
-  // Fast Non-Blocking MP3 Encoder using Inline Web Worker
-  function encodeMp3Fast(buffer, kbps) {
+  // Fast Non-Blocking MP3 Encoder with Live Progress & Cancel Support
+  function encodeMp3Fast(buffer, kbps, onProgress) {
     return new Promise((resolve, reject) => {
       if (typeof lamejs === 'undefined') {
         return reject(new Error("MP3 Encoder library not loaded. Check internet connection or use WAV."));
@@ -1403,29 +1788,48 @@
           const mp3encoder = new lamejs.Mp3Encoder(2, sampleRate, kbps);
           const blockSize = 1152;
           const mp3Data = [];
-          for (let i = 0; i < left.length; i += blockSize) {
+          const total = left.length;
+          let lastPct = -1;
+          for (let i = 0; i < total; i += blockSize) {
             const leftChunk = left.subarray(i, i + blockSize);
             const rightChunk = right.subarray(i, i + blockSize);
             const mp3buf = mp3encoder.encodeBuffer(leftChunk, rightChunk);
             if (mp3buf.length > 0) mp3Data.push(mp3buf);
+            const pct = Math.floor((i / total) * 100);
+            if (pct !== lastPct && pct % 5 === 0) {
+              lastPct = pct;
+              self.postMessage({ type: 'progress', pct });
+            }
           }
           const endBuf = mp3encoder.flush();
           if (endBuf.length > 0) mp3Data.push(endBuf);
-          self.postMessage(mp3Data);
+          self.postMessage({ type: 'done', data: mp3Data });
         };
       `;
 
       const workerBlob = new Blob([workerCode], { type: 'application/javascript' });
       const worker = new Worker(URL.createObjectURL(workerBlob));
+      activeWorker = worker;
 
       worker.onmessage = (e) => {
-        const blob = new Blob(e.data, { type: 'audio/mp3' });
-        worker.terminate();
-        resolve(blob);
+        if (renderCancelled) {
+          worker.terminate();
+          activeWorker = null;
+          return;
+        }
+        if (e.data.type === 'progress') {
+          if (onProgress) onProgress(e.data.pct);
+        } else if (e.data.type === 'done') {
+          const blob = new Blob(e.data.data, { type: 'audio/mp3' });
+          worker.terminate();
+          activeWorker = null;
+          resolve(blob);
+        }
       };
 
       worker.onerror = (err) => {
         worker.terminate();
+        activeWorker = null;
         reject(err);
       };
 
@@ -1488,6 +1892,9 @@
     const s = Math.floor(sec % 60);
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
+
+  // Initialize Preset Bar on Load
+  renderPresetsBar();
 </script>
 </body>
 </html>
